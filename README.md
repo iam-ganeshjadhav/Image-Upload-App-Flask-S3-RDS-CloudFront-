@@ -18,6 +18,9 @@ This project demonstrates full-stack cloud deployment with a clean UI and smooth
 User → HTML Form → EC2 Flask App → Uploads to S3 → Saves Data into RDS → Served via CloudFront
 ```
 
+![a](IMG/1.png)
+
+
 ## 🛠️ AWS Services Used
 
 | Service          | Purpose                                                |
