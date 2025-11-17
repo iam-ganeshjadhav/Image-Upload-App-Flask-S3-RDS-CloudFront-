@@ -1,0 +1,11 @@
+CREATE DATABASE IF NOT EXISTS image_app;
+USE image_app;
+
+CREATE TABLE images (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  uploader_name VARCHAR(255),
+  caption VARCHAR(1024),
+  s3_key VARCHAR(1024),
+  public_url VARCHAR(2048),
+  uploaded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
