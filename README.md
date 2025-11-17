@@ -392,7 +392,7 @@ sudo systemctl restart nginx
 http://EC2_PUBLIC_IP/
 ```
 
-### 1️⃣4️⃣ Create CloudFront Distribution (optional but recommended)
+### 1️⃣4️⃣ Create CloudFront Distribution 
 
 - **Origin:** S3 bucket  
 - Set **OAI/OAC** for secure access  
@@ -400,6 +400,29 @@ http://EC2_PUBLIC_IP/
 ```
 CLOUDFRONT_DOMAIN=d12345abcd.cloudfront.net
 ```
+
+### 🔎 Note About Port 5000
+
+In this project, the Flask application is running directly on **port 5000**.  
+The app is started using the built-in Flask development server, for example:
+```
+python3 app.py
+```
+**and accessed using:**
+```
+http://EC2_PUBLIC_IP:5000/
+```
+
+Because of this:
+
+- **Port 5000 must be opened** in the EC2 security group  
+- **Nginx + Gunicorn are not used** in this setup  
+- The upload page and APIs are served **directly by Flask**  
+- All requests go through **port 5000** instead of port 80  
+
+If you switch to a production setup later, you can replace this with **Nginx (port 80) + Gunicorn (port 8000)**.  
+For now, the application works completely on **port 5000**.
+
 ## 🧪 Testing
 
 - Open browser → Go to **EC2 Public IP**
@@ -423,12 +446,11 @@ Check **S3** and **RDS** — data should be stored successfully.
 
 | Step               | Image |
 |--------------------|--------|
-| **Upload Page**    | <img src="images/upload_page.png"> |
-| **Success Message**| <img src="images/success_message.png"> |
-| **S3 Upload**      | <img src="images/s3_upload.png"> |
-| **RDS Table**      | <img src="images/rds_table.png"> |
-| **CloudFront URL** | <img src="images/cloudfront.png"> |
-| **EC2 App Running**| <img src="images/ec2_running.png"> |
+| **Upload Page**    | ![b](IMG/2.png) |
+| **S3 Upload**      | <![c](IMG/3.png)|
+| **RDS Table**      | <![d](IMG/4.png) |
+| **CloudFront URL** | <![e](IMG/5.png) |
+| **EC2 App Running**| <![f](IMG/6.png) |
 
 ## 📌 Project Status
 
